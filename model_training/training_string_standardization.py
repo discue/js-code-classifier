@@ -14,7 +14,3 @@ def custom_standardization(input_data):
   return tf.strings.regex_replace(input_data,
                                   '[%s]' % re.escape(r"""[]"""),
                                   '')
-
-loaded_model = tf.keras.models.load_model('hypermodel-string_regex_punctuation.keras',
-    custom_objects={"custom_standardization": custom_standardization},
-)
